@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verve Market — Curated Lifestyle &amp; Tech Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div class="announce">Free demo shipping on orders over <strong>$100</strong> · Use code <strong>SPIREX10</strong> for 10% off</div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Verve<strong>Market</strong></span>
+      </a>
+
+      <label class="nav-search" aria-label="Search products">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="searchInput" placeholder="Search headphones, lamps, mugs…">
+      </label>
+
+      <div class="nav-actions">
+        <button class="icon-pill" id="ordersBtn" aria-label="Order history">
+          <span>Orders</span>
+          <span class="badge" id="ordersCount">0</span>
+        </button>
+        <button class="icon-pill" id="wishlistBtn" aria-label="Open wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="badge" id="wishCount">0</span>
+        </button>
+        <button class="cart-btn" id="cartBtn" aria-label="Open shopping cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span>Cart</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">SpireX Task 11 · Autumn Collection</span>
+          <h1>Thoughtful Objects for Everyday Living</h1>
+          <p>Curated audio gear, minimalist workspace essentials, and tactile homeware — built with a live cart, wishlist, promo codes, and safe demo checkout.</p>
+          <div class="hero-ctas">
+            <a href="#catalog" class="btn btn-dark">Shop Collection</a>
+            <button class="btn btn-outline" id="heroQuickPromo">Apply SPIREX10</button>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="h-stat"><strong>12</strong><span>Curated Items</span></div>
+          <div class="h-stat"><strong>4.8★</strong><span>Customer Rating</span></div>
+          <div class="h-stat"><strong>Free</strong><span>Orders Over $100</span></div>
+          <div class="h-stat"><strong>Demo</strong><span>No Real Charges</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog -->
+    <section class="container catalog" id="catalog">
+      <div class="catalog-head">
+        <div>
+          <h2>Shop Products</h2>
+          <p class="muted" id="resultsLabel">Showing 12 products</p>
+        </div>
+
+        <select id="sortSelect" aria-label="Sort products">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating-desc">Highest Rated</option>
+        </select>
+      </div>
+
+      <div class="cat-pills" id="catPills" role="tablist" aria-label="Product categories">
+        <button class="pill active" data-cat="All">All</button>
+        <button class="pill" data-cat="Audio">Audio</button>
+        <button class="pill" data-cat="Wearables">Wearables</button>
+        <button class="pill" data-cat="Home">Home</button>
+        <button class="pill" data-cat="Lifestyle">Lifestyle</button>
+        <button class="pill" data-cat="Accessories">Accessories</button>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+
+      <div class="empty-box" id="emptyCatalog" hidden>
+        <h3>No products match your search</h3>
+        <p>Try clearing your search term or switching back to all categories.</p>
+        <button class="btn btn-dark" id="resetCatalogBtn">Show All Products</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>VerveMarket</strong> · SpireX Foundation Internship Task 11</span>
+      <span>Demo storefront only — cart, wishlist &amp; orders persist in <code>localStorage</code>.</span>
+    </div>
+  </footer>
+
+  <!-- Cart Slide-Over Drawer -->
+  <div class="backdrop" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Shopping cart" hidden>
+    <aside class="drawer">
+      <div class="drawer-head">
+        <h2>Your Cart (<span id="drawerCartCount">0</span>)</h2>
+        <button class="close-btn" data-close="cartDrawer" aria-label="Close cart">×</button>
+      </div>
+      <div class="ship-bar" id="shipBar"></div>
+      <div class="drawer-body" id="cartItems"></div>
+      <div class="drawer-foot" id="cartFooter">
+        <form class="promo-row" id="promoForm">
+          <input type="text" id="promoInput" placeholder="Promo code (SPIREX10)" aria-label="Promo code">
+          <button type="submit" class="btn btn-outline">Apply</button>
+        </form>
+        <div class="promo-msg" id="promoMsg"></div>
+        <div class="totals" id="cartTotals"></div>
+        <button class="btn btn-emerald btn-block" id="openCheckoutBtn">Proceed to Demo Checkout</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Wishlist Drawer -->
+  <div class="backdrop" id="wishDrawer" role="dialog" aria-modal="true" aria-label="Wishlist" hidden>
+    <aside class="drawer">
+      <div class="drawer-head">
+        <h2>Wishlist</h2>
+        <button class="close-btn" data-close="wishDrawer" aria-label="Close wishlist">×</button>
+      </div>
+      <div class="drawer-body" id="wishItems"></div>
+    </aside>
+  </div>
+
+  <!-- Product Quick View Modal -->
+  <div class="backdrop center" id="productModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle" hidden>
+    <div class="modal modal-lg">
+      <button class="close-float" data-close="productModal" aria-label="Close product view">×</button>
+      <div id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Demo Checkout Modal -->
+  <div class="backdrop center" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="coTitle" hidden>
+    <div class="modal modal-md">
+      <div class="drawer-head">
+        <h2 id="coTitle">Demo Checkout</h2>
+        <button class="close-btn" data-close="checkoutModal" aria-label="Close checkout">×</button>
+      </div>
+      <div class="modal-body" id="checkoutBody"></div>
+    </div>
+  </div>
+
+  <!-- Orders Modal -->
+  <div class="backdrop center" id="ordersModal" role="dialog" aria-modal="true" aria-labelledby="ordTitle" hidden>
+    <div class="modal modal-md">
+      <div class="drawer-head">
+        <h2 id="ordTitle">Order History</h2>
+        <button class="close-btn" data-close="ordersModal" aria-label="Close orders">×</button>
+      </div>
+      <div class="modal-body" id="ordersBody"></div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

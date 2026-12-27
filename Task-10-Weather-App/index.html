@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AeroSky — Weather App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </div>
+        <div>
+          <strong>AeroSky</strong>
+          <small>Weather App · Task 10</small>
+        </div>
+      </div>
+
+      <form class="search-form" id="searchForm" role="search" autocomplete="off">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="cityInput" placeholder="Search city (e.g., Chennai, Paris, Tokyo)…" aria-label="Search weather by city">
+        <button type="submit" class="btn-search">Search</button>
+      </form>
+
+      <div class="unit-switch" role="group" aria-label="Temperature unit">
+        <button class="unit-btn active" data-unit="C" aria-pressed="true">°C</button>
+        <button class="unit-btn" data-unit="F" aria-pressed="false">°F</button>
+      </div>
+    </header>
+
+    <!-- Quick Cities & Recent Bar -->
+    <div class="chips-bar">
+      <div class="chip-group">
+        <span class="chip-label">Popular:</span>
+        <button class="chip" data-city="Chennai" data-lat="13.0827" data-lon="80.2707" data-country="India">Chennai</button>
+        <button class="chip" data-city="Paris" data-lat="48.8566" data-lon="2.3522" data-country="France">Paris</button>
+        <button class="chip" data-city="Singapore" data-lat="1.3521" data-lon="103.8198" data-country="Singapore">Singapore</button>
+        <button class="chip" data-city="New York" data-lat="40.7128" data-lon="-74.0060" data-country="United States">New York</button>
+        <button class="chip" data-city="Sydney" data-lat="-33.8688" data-lon="151.2093" data-country="Australia">Sydney</button>
+      </div>
+      <div class="chip-group" id="recentGroup" hidden>
+        <span class="chip-label">Recent:</span>
+        <div class="recent-chips" id="recentChips"></div>
+      </div>
+    </div>
+
+    <!-- Offline Demo Banner -->
+    <div class="sample-banner" id="sampleBanner" hidden>
+      <span>Showing <strong>offline sample data</strong> for preview — not live Open-Meteo readings.</span>
+      <button type="button" id="clearSampleBtn">Dismiss</button>
+    </div>
+
+    <!-- Loading State -->
+    <section class="state-card" id="loadingState" aria-live="polite" hidden>
+      <div class="spinner" aria-hidden="true"></div>
+      <h2>Fetching forecast…</h2>
+      <p>Connecting to Open-Meteo weather services.</p>
+    </section>
+
+    <!-- Error State -->
+    <section class="state-card error-card" id="errorState" role="alert" hidden>
+      <div class="error-icon" aria-hidden="true">!</div>
+      <h2 id="errorTitle">Unable to load weather</h2>
+      <p id="errorDesc">Check the city name or your internet connection and try again.</p>
+      <div class="state-actions">
+        <button class="btn-primary" id="retryBtn">Try Again</button>
+        <button class="btn-outline" id="sampleBtn">Load Offline Sample</button>
+      </div>
+    </section>
+
+    <!-- Empty Welcome State -->
+    <section class="state-card welcome-card" id="welcomeState">
+      <div class="welcome-art" aria-hidden="true">
+        <svg viewBox="0 0 96 72" fill="none">
+          <circle cx="56" cy="28" r="18" fill="#fbbf24"/>
+          <path d="M22 58h48a14 14 0 0 0 2-27.8A20 20 0 0 0 33 24a13 13 0 0 0-11 34Z" fill="#e0f2fe" stroke="#93c5fd" stroke-width="2"/>
+        </svg>
+      </div>
+      <h1>Check the Weather Anywhere</h1>
+      <p>Enter a city above or tap a quick destination to view live temperature, conditions, hourly outlook, and a 7-day forecast powered by Open-Meteo.</p>
+      <button class="btn-outline" id="welcomeSampleBtn">Preview with Offline Sample Data</button>
+    </section>
+
+    <!-- Weather Dashboard -->
+    <main class="dashboard" id="dashboard" hidden>
+      <!-- Hero Current Card -->
+      <section class="card current-card" aria-label="Current weather">
+        <div class="current-top">
+          <div>
+            <h1 id="cityTitle">—</h1>
+            <p class="subtitle" id="citySubtitle">—</p>
+          </div>
+          <span class="source-pill" id="sourcePill">Live · Open-Meteo</span>
+        </div>
+
+        <div class="current-body">
+          <div class="current-main">
+            <div class="main-icon" id="mainIcon" aria-hidden="true"></div>
+            <div>
+              <div class="big-temp" id="bigTemp">--°</div>
+              <div class="cond-label" id="condLabel">—</div>
+            </div>
+          </div>
+
+          <div class="mini-stats" id="miniStats"></div>
+        </div>
+      </section>
+
+      <!-- Hourly Forecast -->
+      <section class="card" aria-label="Hourly forecast">
+        <div class="card-head">
+          <h2>Hourly Forecast</h2>
+          <span>Next 24 hours</span>
+        </div>
+        <div class="hourly-row" id="hourlyRow"></div>
+      </section>
+
+      <!-- 7-Day Forecast -->
+      <section class="card" aria-label="7-day forecast">
+        <div class="card-head">
+          <h2>7-Day Outlook</h2>
+          <span>Daily highs &amp; lows</span>
+        </div>
+        <div class="weekly-grid" id="weeklyGrid"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Powered by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> free API (no API key required) · SpireX Internship Task 10</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

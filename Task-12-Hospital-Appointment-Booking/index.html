@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarePulse Medical — Hospital Appointment Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Emergency / Demo Notice -->
+  <div class="top-notice">
+    <span>Sample Demo Portal — Fictional doctors &amp; sample data only. Do not enter real medical or patient information.</span>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" data-tab-jump="home">
+        <span class="brand-cross" aria-hidden="true">+</span>
+        <span class="brand-text">
+          <strong>CarePulse</strong>
+          <small>Medical Center · Task 12</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <button class="nav-btn active" data-tab="home">Hospital &amp; Doctors</button>
+        <button class="nav-btn" data-tab="book">Book Appointment</button>
+        <button class="nav-btn" data-tab="history">My Appointments <span class="badge" id="historyCount">0</span></button>
+      </nav>
+
+      <div class="nav-right">
+        <button class="btn btn-teal" id="quickBookNavBtn">Book Visit</button>
+        <button class="menu-btn" id="menuToggleBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================= HOME / DOCTORS VIEW ================= -->
+    <section class="view active" id="view-home">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="eyebrow">24/7 Multispecialty Care · Demo Portal</span>
+            <h1>Compassionate Care, Scheduled in Seconds</h1>
+            <p>Browse board-certified specialists across Cardiology, Pediatrics, Dermatology, Orthopedics, and Neurology. Pick an open time slot and receive instant demo booking confirmation.</p>
+            <div class="hero-actions">
+              <a href="#doctors" class="btn btn-teal">Find a Doctor</a>
+              <button class="btn btn-outline" data-goto-tab="book">Quick Appointment Form</button>
+            </div>
+            <div class="hero-metrics">
+              <div><strong>8</strong><span>Specialists</span></div>
+              <div><strong>6</strong><span>Departments</span></div>
+              <div><strong>4.9★</strong><span>Care Rating</span></div>
+              <div><strong>Same-Day</strong><span>Slot Availability</span></div>
+            </div>
+          </div>
+
+          <div class="hero-card" aria-hidden="true">
+            <svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="cp-bg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0f766e"/>
+                  <stop offset="100%" stop-color="#0f172a"/>
+                </linearGradient>
+              </defs>
+              <rect width="420" height="300" rx="22" fill="url(#cp-bg)"/>
+              <circle cx="350" cy="56" r="52" fill="#14b8a6" opacity="0.22"/>
+              <circle cx="62" cy="252" r="64" fill="#38bdf8" opacity="0.16"/>
+              <rect x="34" y="34" width="352" height="148" rx="16" fill="#ffffff" opacity="0.96"/>
+              <circle cx="84" cy="96" r="28" fill="#ccfbf1"/>
+              <path d="M84 82v28M70 96h28" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/>
+              <rect x="128" y="72" width="160" height="12" rx="6" fill="#0f172a"/>
+              <rect x="128" y="94" width="112" height="9" rx="4.5" fill="#64748b"/>
+              <rect x="128" y="114" width="196" height="9" rx="4.5" fill="#cbd5e1"/>
+              <rect x="56" y="142" width="90" height="24" rx="8" fill="#0f766e"/>
+              <rect x="156" y="142" width="90" height="24" rx="8" fill="#e2e8f0"/>
+              <rect x="256" y="142" width="90" height="24" rx="8" fill="#e2e8f0"/>
+              <rect x="34" y="200" width="168" height="68" rx="14" fill="#ffffff" opacity="0.14"/>
+              <rect x="52" y="218" width="84" height="9" rx="4.5" fill="#99f6e4"/>
+              <rect x="52" y="236" width="124" height="12" rx="6" fill="#ffffff"/>
+              <rect x="218" y="200" width="168" height="68" rx="14" fill="#ffffff" opacity="0.14"/>
+              <rect x="236" y="218" width="92" height="9" rx="4.5" fill="#bae6fd"/>
+              <rect x="236" y="236" width="112" height="12" rx="6" fill="#ffffff"/>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Specialties Strip -->
+      <section class="container services-strip" aria-label="Hospital departments">
+        <div class="service-box"><span>❤️</span><div><strong>Cardiology</strong><small>Heart &amp; vascular care</small></div></div>
+        <div class="service-box"><span>🧠</span><div><strong>Neurology</strong><small>Brain &amp; nerve clinic</small></div></div>
+        <div class="service-box"><span>🦴</span><div><strong>Orthopedics</strong><small>Joint &amp; sports care</small></div></div>
+        <div class="service-box"><span>👶</span><div><strong>Pediatrics</strong><small>Child &amp; adolescent care</small></div></div>
+      </section>
+
+      <!-- Doctors Directory -->
+      <section class="container section" id="doctors">
+        <div class="section-head">
+          <div>
+            <h2>Find Your Specialist</h2>
+            <p class="muted" id="doctorCountLabel">Showing 8 available doctors</p>
+          </div>
+
+          <div class="search-controls">
+            <label class="search-input-wrap" aria-label="Search doctors">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="docSearchInput" placeholder="Search doctor, specialization, language…">
+            </label>
+            <select id="availabilityFilter" aria-label="Filter by availability">
+              <option value="all">All Availability</option>
+              <option value="Today">Available Today</option>
+              <option value="Tomorrow">Next-Day Slot</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="spec-pills" id="specPills" role="tablist" aria-label="Filter by specialization">
+          <button class="pill active" data-spec="All">All Specialties</button>
+          <button class="pill" data-spec="Cardiology">Cardiology</button>
+          <button class="pill" data-spec="Dermatology">Dermatology</button>
+          <button class="pill" data-spec="Pediatrics">Pediatrics</button>
+          <button class="pill" data-spec="Orthopedics">Orthopedics</button>
+          <button class="pill" data-spec="Neurology">Neurology</button>
+          <button class="pill" data-spec="General Medicine">General Medicine</button>
+        </div>
+
+        <div class="doctors-grid" id="doctorsGrid"></div>
+
+        <div class="empty-box" id="doctorsEmpty" hidden>
+          <h3>No matching doctors found</h3>
+          <p>Try clearing your search or selecting All Specialties.</p>
+          <button class="btn btn-teal" id="resetDoctorsBtn">Reset Filters</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- ================= BOOK APPOINTMENT VIEW ================= -->
+    <section class="view" id="view-book">
+      <div class="container section">
+        <div class="booking-layout">
+          <div class="card">
+            <span class="eyebrow">Schedule a Consultation</span>
+            <h2 style="margin:4px 0 6px">Appointment Booking Form</h2>
+            <p class="muted" style="margin-top:0">Choose a doctor, preferred date, open time slot, and sample visitor contact details.</p>
+
+            <form id="bookingForm" novalidate>
+              <div class="form-grid">
+                <div class="form-group span-2">
+                  <label for="bkDoctor">Select Specialist *</label>
+                  <select id="bkDoctor" required></select>
+                  <span class="err" id="errBkDoctor"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="bkDate">Appointment Date *</label>
+                  <input type="date" id="bkDate" required>
+                  <span class="err" id="errBkDate"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="bkVisitType">Consultation Mode *</label>
+                  <select id="bkVisitType">
+                    <option value="In-Person Visit">In-Person Hospital Visit</option>
+                    <option value="Video Telehealth">Video Telehealth (Demo)</option>
+                  </select>
+                </div>
+
+                <div class="form-group span-2">
+                  <label>Select Open Time Slot *</label>
+                  <div class="slot-grid" id="slotGrid" role="radiogroup" aria-label="Time slots"></div>
+                  <span class="err" id="errBkSlot"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="bkName">Sample Visitor Name *</label>
+                  <input type="text" id="bkName" placeholder="e.g., Arjun Kumar (Sample)" required>
+                  <span class="err" id="errBkName"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="bkAge">Age Group</label>
+                  <select id="bkAge">
+                    <option value="Adult (18–59)">Adult (18–59)</option>
+                    <option value="Senior (60+)">Senior (60+)</option>
+                    <option value="Pediatric (0–17)">Pediatric (0–17)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="bkPhone">Sample Contact Phone *</label>
+                  <input type="tel" id="bkPhone" placeholder="+91 90000 12345" required>
+                  <span class="err" id="errBkPhone"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="bkEmail">Sample Contact Email *</label>
+                  <input type="email" id="bkEmail" placeholder="demo.visitor@example.com" required>
+                  <span class="err" id="errBkEmail"></span>
+                </div>
+
+                <div class="form-group span-2">
+                  <label for="bkReason">Reason for Visit (Non-Sensitive Sample Note)</label>
+                  <textarea id="bkReason" rows="2" placeholder="e.g., Routine annual wellness checkup or consultation"></textarea>
+                </div>
+
+                <div class="form-group span-2 check-line">
+                  <input type="checkbox" id="bkConsent" required>
+                  <label for="bkConsent">I confirm this is a demo booking using sample data only (no real patient details).</label>
+                </div>
+                <span class="err span-2" id="errBkConsent"></span>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" class="btn btn-outline" data-goto-tab="home">Back to Doctors</button>
+                <button type="submit" class="btn btn-teal">Confirm Appointment</button>
+              </div>
+            </form>
+          </div>
+
+          <aside class="card summary-side" id="bookingSideSummary"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= APPOINTMENT HISTORY VIEW ================= -->
+    <section class="view" id="view-history">
+      <div class="container section">
+        <div class="section-head">
+          <div>
+            <h2>Appointment History</h2>
+            <p class="muted">Track upcoming confirmed visits and cancelled demo appointments.</p>
+          </div>
+          <div class="spec-pills" id="histFilters" style="margin-bottom:0">
+            <button class="pill active" data-hist-filter="All">All</button>
+            <button class="pill" data-hist-filter="Confirmed">Confirmed</button>
+            <button class="pill" data-hist-filter="Cancelled">Cancelled</button>
+          </div>
+        </div>
+
+        <div class="history-list" id="historyList"></div>
+
+        <div class="empty-box" id="historyEmpty" hidden>
+          <h3>No appointments scheduled</h3>
+          <p>Select a doctor and pick a time slot to create your first demo appointment.</p>
+          <button class="btn btn-teal" data-goto-tab="book">Book an Appointment</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>CarePulse Medical</strong> · SpireX Foundation Internship Task 12</span>
+      <span>Sample hospital demonstration — appointments persist in <code>localStorage</code>.</span>
+    </div>
+  </footer>
+
+  <!-- Doctor Profile Modal -->
+  <div class="modal-backdrop" id="doctorModal" role="dialog" aria-modal="true" aria-labelledby="docModalName" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <span class="muted" style="font-size:12.5px;font-weight:700">DOCTOR PROFILE</span>
+        <button class="close-btn" data-close="doctorModal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="doctorModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confTitle" hidden>
+    <div class="modal modal-sm">
+      <div class="modal-body" id="confirmBody" style="text-align:center"></div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

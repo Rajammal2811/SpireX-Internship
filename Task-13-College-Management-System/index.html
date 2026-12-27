@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AcademiaCore — College Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <aside class="sidebar" id="sidebar" aria-label="College navigation">
+      <div class="brand">
+        <div class="brand-crest" aria-hidden="true">AC</div>
+        <div>
+          <strong>AcademiaCore</strong>
+          <small>Campus ERP · Task 13</small>
+        </div>
+        <button class="close-mob" id="closeSidebarBtn" aria-label="Close menu">×</button>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="dashboard">📊 Dashboard</button>
+        <button class="nav-item" data-view="students">🎓 Students <span class="nav-pill" id="navStuCount">0</span></button>
+        <button class="nav-item" data-view="attendance">✅ Attendance</button>
+        <button class="nav-item" data-view="marks">📝 Marks &amp; Results</button>
+        <button class="nav-item" data-view="courses">📚 Courses &amp; Timetable</button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <button class="btn-reset" id="resetDemoBtn">Restore Demo Data</button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="top-left">
+          <button class="menu-toggle" id="openSidebarBtn" aria-label="Open menu">☰</button>
+          <div>
+            <h1 id="viewTitle">Dashboard</h1>
+            <p class="muted" id="viewSub">Campus enrollment, attendance averages, and academic analytics</p>
+          </div>
+        </div>
+        <button class="btn btn-crimson" id="addStudentBtn">+ Enroll Student</button>
+      </header>
+
+      <main class="content">
+        <!-- DASHBOARD -->
+        <section class="view active" id="view-dashboard">
+          <div class="kpi-grid" id="kpiGrid"></div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <h2>Students by Department</h2>
+                <span class="muted">Active campus enrollment</span>
+              </div>
+              <div class="bars-list" id="deptChart"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2>Academic Grade Distribution</h2>
+                <span class="muted">Based on current GPA</span>
+              </div>
+              <div class="donut-wrap" id="gradeChart"></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <h2>Top Performing Students</h2>
+                <button class="link-btn" data-goto="marks">All results →</button>
+              </div>
+              <div id="topStudentsList"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2>Attendance Watchlist (&lt; 75%)</h2>
+                <button class="link-btn" data-goto="attendance">Mark attendance →</button>
+              </div>
+              <div id="lowAttendanceList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STUDENTS -->
+        <section class="view" id="view-students">
+          <div class="card toolbar">
+            <div class="filters">
+              <input type="search" id="stuSearch" placeholder="Search name, roll no, or email…">
+              <select id="stuDeptFilter" aria-label="Filter by department">
+                <option value="all">All Departments</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Mechanical">Mechanical</option>
+                <option value="Business Admin">Business Admin</option>
+              </select>
+              <select id="stuYearFilter" aria-label="Filter by year">
+                <option value="all">All Years</option>
+                <option value="Year 1">Year 1</option>
+                <option value="Year 2">Year 2</option>
+                <option value="Year 3">Year 3</option>
+                <option value="Year 4">Year 4</option>
+              </select>
+            </div>
+            <span class="muted" id="stuCountMsg">Showing 0 students</span>
+          </div>
+
+          <div class="card table-wrap" id="stuTableCard">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Roll No</th>
+                  <th>Department</th>
+                  <th>Year</th>
+                  <th>Attendance</th>
+                  <th>GPA</th>
+                  <th class="right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="stuTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="empty-box card" id="stuEmpty" hidden>
+            <h3>No matching students</h3>
+            <p class="muted">Adjust your search or department filters.</p>
+            <button class="btn btn-outline" id="clearStuFilters">Clear Filters</button>
+          </div>
+        </section>
+
+        <!-- ATTENDANCE -->
+        <section class="view" id="view-attendance">
+          <div class="card toolbar">
+            <div class="filters">
+              <input type="date" id="attDate" aria-label="Attendance date">
+              <select id="attDeptFilter" aria-label="Department filter">
+                <option value="all">All Departments</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Mechanical">Mechanical</option>
+                <option value="Business Admin">Business Admin</option>
+              </select>
+            </div>
+            <button class="btn btn-crimson" id="markAllPresentBtn">Mark All Present</button>
+          </div>
+
+          <div class="card table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Roll No</th>
+                  <th>Department</th>
+                  <th>Overall %</th>
+                  <th>Status for Date</th>
+                </tr>
+              </thead>
+              <tbody id="attTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- MARKS & RESULTS -->
+        <section class="view" id="view-marks">
+          <div class="card toolbar">
+            <div class="filters">
+              <input type="search" id="marksSearch" placeholder="Filter student by name or roll no…">
+              <select id="marksDeptFilter" aria-label="Filter results by department">
+                <option value="all">All Departments</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Mechanical">Mechanical</option>
+                <option value="Business Admin">Business Admin</option>
+              </select>
+            </div>
+            <span class="muted">Click Edit Marks to update subject scores</span>
+          </div>
+
+          <div class="card table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Core 1</th>
+                  <th>Core 2</th>
+                  <th>Lab / Practical</th>
+                  <th>Elective</th>
+                  <th>Avg %</th>
+                  <th>GPA / Grade</th>
+                  <th class="right">Edit</th>
+                </tr>
+              </thead>
+              <tbody id="marksTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- COURSES & TIMETABLE -->
+        <section class="view" id="view-courses">
+          <div class="section-bar">
+            <div>
+              <h2 style="margin:0">Active Courses</h2>
+              <p class="muted" style="margin:2px 0 0">Manage curriculum subjects and faculty assignments</p>
+            </div>
+            <button class="btn btn-crimson" id="addCourseBtn">+ Add Course</button>
+          </div>
+
+          <div class="courses-grid" id="coursesGrid"></div>
+
+          <div class="card" style="margin-top:22px">
+            <div class="card-head">
+              <h2>Weekly Class Timetable</h2>
+              <span class="muted">Monday – Friday Schedule</span>
+            </div>
+            <div class="table-wrap">
+              <table class="table timetable">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Monday</th>
+                    <th>Tuesday</th>
+                    <th>Wednesday</th>
+                    <th>Thursday</th>
+                    <th>Friday</th>
+                  </tr>
+                </thead>
+                <tbody id="timetableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Student Add/Edit Modal -->
+  <div class="modal-backdrop" id="studentModal" role="dialog" aria-modal="true" aria-labelledby="stuModalTitle" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="stuModalTitle">Enroll Student</h2>
+        <button class="close-btn" data-close="studentModal" aria-label="Close">×</button>
+      </div>
+      <form id="studentForm" novalidate>
+        <input type="hidden" id="stuEditId">
+        <div class="modal-body">
+          <div class="form-2">
+            <div class="form-group">
+              <label for="fStuName">Full Name *</label>
+              <input id="fStuName" required placeholder="e.g., Divya Natarajan">
+              <span class="err" id="eStuName"></span>
+            </div>
+            <div class="form-group">
+              <label for="fStuRoll">Roll Number *</label>
+              <input id="fStuRoll" required placeholder="e.g., CS-2026-011">
+              <span class="err" id="eStuRoll"></span>
+            </div>
+            <div class="form-group">
+              <label for="fStuEmail">Campus Email *</label>
+              <input id="fStuEmail" type="email" required placeholder="divya@academiacore.edu">
+              <span class="err" id="eStuEmail"></span>
+            </div>
+            <div class="form-group">
+              <label for="fStuPhone">Phone *</label>
+              <input id="fStuPhone" type="tel" required placeholder="+91 98000 12345">
+              <span class="err" id="eStuPhone"></span>
+            </div>
+            <div class="form-group">
+              <label for="fStuDept">Department *</label>
+              <select id="fStuDept">
+                <option value="Computer Science">Computer Science</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Mechanical">Mechanical</option>
+                <option value="Business Admin">Business Admin</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="fStuYear">Academic Year *</label>
+              <select id="fStuYear">
+                <option value="Year 1">Year 1</option>
+                <option value="Year 2">Year 2</option>
+                <option value="Year 3">Year 3</option>
+                <option value="Year 4">Year 4</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline" data-close="studentModal">Cancel</button>
+          <button type="submit" class="btn btn-crimson">Save Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Marks Edit Modal -->
+  <div class="modal-backdrop" id="marksModal" role="dialog" aria-modal="true" aria-labelledby="marksModalTitle" hidden>
+    <div class="modal modal-sm">
+      <div class="modal-head">
+        <h2 id="marksModalTitle">Update Marks</h2>
+        <button class="close-btn" data-close="marksModal" aria-label="Close">×</button>
+      </div>
+      <form id="marksForm" novalidate>
+        <input type="hidden" id="marksStuId">
+        <div class="modal-body">
+          <p id="marksStuLabel" class="muted" style="margin-top:0"></p>
+          <div class="form-2">
+            <div class="form-group"><label for="m1">Core 1 (0–100)</label><input id="m1" type="number" min="0" max="100" required></div>
+            <div class="form-group"><label for="m2">Core 2 (0–100)</label><input id="m2" type="number" min="0" max="100" required></div>
+            <div class="form-group"><label for="m3">Lab / Practical (0–100)</label><input id="m3" type="number" min="0" max="100" required></div>
+            <div class="form-group"><label for="m4">Elective (0–100)</label><input id="m4" type="number" min="0" max="100" required></div>
+          </div>
+          <span class="err" id="eMarks"></span>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline" data-close="marksModal">Cancel</button>
+          <button type="submit" class="btn btn-crimson">Save Marks</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Course Modal -->
+  <div class="modal-backdrop" id="courseModal" role="dialog" aria-modal="true" aria-labelledby="courseModalTitle" hidden>
+    <div class="modal modal-sm">
+      <div class="modal-head">
+        <h2 id="courseModalTitle">Add Course</h2>
+        <button class="close-btn" data-close="courseModal" aria-label="Close">×</button>
+      </div>
+      <form id="courseForm" novalidate>
+        <div class="modal-body">
+          <div class="form-group"><label for="cCode">Course Code *</label><input id="cCode" placeholder="CS304" required><span class="err" id="ecCode"></span></div>
+          <div class="form-group"><label for="cTitle">Course Title *</label><input id="cTitle" placeholder="Web Engineering" required><span class="err" id="ecTitle"></span></div>
+          <div class="form-group"><label for="cDept">Department *</label>
+            <select id="cDept">
+              <option value="Computer Science">Computer Science</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Mechanical">Mechanical</option>
+              <option value="Business Admin">Business Admin</option>
+            </select>
+          </div>
+          <div class="form-group"><label for="cFaculty">Instructor *</label><input id="cFaculty" placeholder="Prof. S. Krishnan" required><span class="err" id="ecFaculty"></span></div>
+          <div class="form-group"><label for="cCredits">Credits</label><input id="cCredits" type="number" min="1" max="6" value="4"></div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline" data-close="courseModal">Cancel</button>
+          <button type="submit" class="btn btn-crimson">Create Course</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Profile Modal -->
+  <div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profTitle" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="profTitle">Student Academic Profile</h2>
+        <button class="close-btn" data-close="profileModal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="profileBody"></div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

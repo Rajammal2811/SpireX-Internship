@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LaunchPad Interns — Student Internship Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" data-tab="explore">
+        <span class="brand-logo" aria-hidden="true">LP</span>
+        <span class="brand-text">
+          <strong>LaunchPad</strong>
+          <small>Internship Portal · Task 14</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Portal navigation">
+        <button class="nav-btn active" data-tab="explore">Explore</button>
+        <button class="nav-btn" data-tab="saved">Saved <span class="pill-count" id="savedCount">0</span></button>
+        <button class="nav-btn" data-tab="applications">My Applications <span class="pill-count accent" id="appsCount">0</span></button>
+        <button class="nav-btn" data-tab="profile">Student Profile</button>
+        <button class="nav-btn" data-tab="admin">Admin View</button>
+      </nav>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================= EXPLORE INTERNSHIPS ================= -->
+    <section class="view active" id="view-explore">
+      <div class="hero">
+        <div class="container hero-inner">
+          <span class="eyebrow">SpireX Task 14 · Career Launchpad</span>
+          <h1>Find Verified Internships Built for Students</h1>
+          <p>Browse curated engineering, design, product, and data internships. Save roles, build your student profile once, and track every application in real time.</p>
+
+          <form class="search-bar" id="searchForm">
+            <input type="search" id="searchInput" placeholder="Search role, company, or skill (e.g., Frontend, Figma, Python)…">
+            <select id="modeFilter" aria-label="Filter by work mode">
+              <option value="all">All Work Modes</option>
+              <option value="Remote">Remote</option>
+              <option value="Hybrid">Hybrid</option>
+              <option value="On-site">On-site</option>
+            </select>
+            <select id="stipendFilter" aria-label="Minimum monthly stipend">
+              <option value="0">Any Stipend</option>
+              <option value="300">$300+/mo</option>
+              <option value="600">$600+/mo</option>
+              <option value="900">$900+/mo</option>
+            </select>
+            <button type="submit" class="btn btn-violet">Search</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="container section">
+        <div class="section-head">
+          <div>
+            <h2>Open Internships</h2>
+            <p class="muted" id="internCountLabel">Showing 8 opportunities</p>
+          </div>
+          <div class="cat-pills" id="catPills" role="tablist">
+            <button class="pill active" data-cat="All">All</button>
+            <button class="pill" data-cat="Engineering">Engineering</button>
+            <button class="pill" data-cat="Design">Design</button>
+            <button class="pill" data-cat="Data & AI">Data &amp; AI</button>
+            <button class="pill" data-cat="Marketing">Marketing</button>
+          </div>
+        </div>
+
+        <div class="intern-grid" id="internGrid"></div>
+
+        <div class="empty-box" id="internEmpty" hidden>
+          <h3>No matching internships found</h3>
+          <p class="muted">Try broadening your search keywords or lowering the minimum stipend.</p>
+          <button class="btn btn-violet" id="resetInternFilters">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SAVED INTERNSHIPS ================= -->
+    <section class="view" id="view-saved">
+      <div class="container section">
+        <div class="section-head">
+          <div>
+            <h2>Saved Internships</h2>
+            <p class="muted">Roles you bookmarked to review and apply for later.</p>
+          </div>
+        </div>
+        <div class="intern-grid" id="savedGrid"></div>
+        <div class="empty-box" id="savedEmpty" hidden>
+          <h3>No saved internships yet</h3>
+          <p class="muted">Click the bookmark icon on any internship card to save it here.</p>
+          <button class="btn btn-violet" data-goto="explore">Browse Internships</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= APPLICATIONS TRACKER ================= -->
+    <section class="view" id="view-applications">
+      <div class="container section">
+        <div class="section-head">
+          <div>
+            <h2>Application Tracker</h2>
+            <p class="muted">Monitor review progress across all submitted internship applications.</p>
+          </div>
+        </div>
+        <div class="apps-list" id="appsList"></div>
+        <div class="empty-box" id="appsEmpty" hidden>
+          <h3>No applications submitted yet</h3>
+          <p class="muted">Explore open roles and submit your first demo application.</p>
+          <button class="btn btn-violet" data-goto="explore">Find Internships</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STUDENT PROFILE ================= -->
+    <section class="view" id="view-profile">
+      <div class="container section">
+        <div class="profile-layout">
+          <div class="card">
+            <span class="eyebrow">Candidate Profile</span>
+            <h2 style="margin:4px 0 14px">Student Profile Settings</h2>
+            <form id="profileForm" novalidate>
+              <div class="form-2">
+                <div class="form-group">
+                  <label for="pName">Full Name *</label>
+                  <input id="pName" required>
+                  <span class="err" id="epName"></span>
+                </div>
+                <div class="form-group">
+                  <label for="pEmail">Email Address *</label>
+                  <input id="pEmail" type="email" required>
+                  <span class="err" id="epEmail"></span>
+                </div>
+                <div class="form-group">
+                  <label for="pCollege">College / University *</label>
+                  <input id="pCollege" required>
+                  <span class="err" id="epCollege"></span>
+                </div>
+                <div class="form-group">
+                  <label for="pDegree">Degree &amp; Branch *</label>
+                  <input id="pDegree" required>
+                  <span class="err" id="epDegree"></span>
+                </div>
+                <div class="form-group">
+                  <label for="pGrad">Graduation Year</label>
+                  <select id="pGrad">
+                    <option value="2026">2026</option>
+                    <option value="2027">2027</option>
+                    <option value="2028">2028</option>
+                    <option value="2029">2029</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="pPortfolio">GitHub / Portfolio URL</label>
+                  <input id="pPortfolio" type="url" placeholder="https://github.com/username">
+                </div>
+                <div class="form-group span-2">
+                  <label for="pSkills">Skills (comma-separated)</label>
+                  <input id="pSkills" placeholder="HTML5, CSS3, JavaScript, Figma, Python">
+                </div>
+                <div class="form-group span-2">
+                  <label for="pBio">Short Bio</label>
+                  <textarea id="pBio" rows="3"></textarea>
+                </div>
+              </div>
+              <div style="display:flex;justify-content:flex-end;margin-top:14px">
+                <button type="submit" class="btn btn-violet">Save Profile</button>
+              </div>
+            </form>
+          </div>
+
+          <aside class="card" id="profilePreviewCard"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ADMIN DASHBOARD ================= -->
+    <section class="view" id="view-admin">
+      <div class="container section">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Recruiter / Coordinator Console</span>
+            <h2>Admin Overview &amp; Applicant Review</h2>
+          </div>
+          <button class="btn btn-violet" id="postInternBtn">+ Post Internship</button>
+        </div>
+
+        <div class="kpi-grid" id="adminKpis"></div>
+
+        <div class="admin-grid">
+          <div class="card">
+            <h3 style="margin:0 0 14px">Roles by Category</h3>
+            <div class="bars" id="adminCategoryBars"></div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 14px">Recent Applicant Pipeline</h3>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Applicant</th>
+                    <th>Internship</th>
+                    <th>Applied On</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="adminAppsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>LaunchPad Interns</strong> · SpireX Foundation Internship Task 14</span>
+      <span>Sample portal with <code>localStorage</code> persistence.</span>
+    </div>
+  </footer>
+
+  <!-- Internship Details Modal -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden>
+    <div class="modal modal-lg">
+      <div class="modal-head">
+        <span class="muted" style="font-size:12px;font-weight:700">INTERNSHIP DETAILS</span>
+        <button class="close-btn" data-close="detailModal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="detailBody"></div>
+    </div>
+  </div>
+
+  <!-- Apply Modal -->
+  <div class="modal-backdrop" id="applyModal" role="dialog" aria-modal="true" aria-labelledby="applyTitle" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="applyTitle" style="margin:0;font-size:18px">Submit Application</h2>
+        <button class="close-btn" data-close="applyModal" aria-label="Close">×</button>
+      </div>
+      <form id="applyForm" novalidate>
+        <input type="hidden" id="applyInternId">
+        <div class="modal-body">
+          <div id="applyTargetSummary" class="apply-banner"></div>
+          <div class="form-group">
+            <label for="apName">Applicant Name *</label>
+            <input id="apName" required>
+            <span class="err" id="eApName"></span>
+          </div>
+          <div class="form-group">
+            <label for="apEmail">Email *</label>
+            <input id="apEmail" type="email" required>
+            <span class="err" id="eApEmail"></span>
+          </div>
+          <div class="form-group">
+            <label for="apLink">Portfolio / Resume Link *</label>
+            <input id="apLink" type="url" placeholder="https://github.com/Rajammal2811" required>
+            <span class="err" id="eApLink"></span>
+          </div>
+          <div class="form-group">
+            <label for="apAvail">Earliest Availability</label>
+            <select id="apAvail">
+              <option>Immediately</option>
+              <option>Within 2 weeks</option>
+              <option>Next semester break</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="apNote">Why are you a good fit? *</label>
+            <textarea id="apNote" rows="3" placeholder="Briefly describe relevant projects or skills (min 15 characters)…" required></textarea>
+            <span class="err" id="eApNote"></span>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline" data-close="applyModal">Cancel</button>
+          <button type="submit" class="btn btn-violet">Submit Application</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Post Internship Modal (Admin) -->
+  <div class="modal-backdrop" id="postModal" role="dialog" aria-modal="true" aria-labelledby="postTitle" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="postTitle" style="margin:0;font-size:18px">Post New Internship</h2>
+        <button class="close-btn" data-close="postModal" aria-label="Close">×</button>
+      </div>
+      <form id="postForm" novalidate>
+        <div class="modal-body">
+          <div class="form-2">
+            <div class="form-group"><label for="npRole">Role Title *</label><input id="npRole" placeholder="Frontend Intern" required><span class="err" id="enpRole"></span></div>
+            <div class="form-group"><label for="npCompany">Company *</label><input id="npCompany" placeholder="PixelCraft Labs" required><span class="err" id="enpCompany"></span></div>
+            <div class="form-group"><label for="npCat">Category</label>
+              <select id="npCat"><option>Engineering</option><option>Design</option><option>Data &amp; AI</option><option>Marketing</option></select>
+            </div>
+            <div class="form-group"><label for="npMode">Work Mode</label>
+              <select id="npMode"><option>Remote</option><option>Hybrid</option><option>On-site</option></select>
+            </div>
+            <div class="form-group"><label for="npStipend">Monthly Stipend (USD) *</label><input id="npStipend" type="number" min="100" value="500" required></div>
+            <div class="form-group"><label for="npDuration">Duration</label><input id="npDuration" value="3 Months"></div>
+            <div class="form-group span-2"><label for="npSkills">Required Skills (comma-separated)</label><input id="npSkills" placeholder="HTML, CSS, JavaScript"></div>
+            <div class="form-group span-2"><label for="npDesc">Description *</label><textarea id="npDesc" rows="2" required></textarea><span class="err" id="enpDesc"></span></div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline" data-close="postModal">Cancel</button>
+          <button type="submit" class="btn btn-violet">Publish Role</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
