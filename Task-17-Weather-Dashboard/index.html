@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NimbusCast — Live Weather Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-default">
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+
+  <div class="app">
+    <!-- Top Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+          </svg>
+        </div>
+        <div>
+          <strong>NimbusCast</strong>
+          <small>Weather Dashboard · Task 17</small>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <form id="searchForm" autocomplete="off" role="search" aria-label="Search city weather">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="cityInput" placeholder="Search any city (e.g., Chennai, London, Tokyo)…" aria-label="City name" aria-autocomplete="list" aria-controls="suggestionsList">
+          <button type="submit" class="search-submit">Search</button>
+        </form>
+        <ul class="suggestions" id="suggestionsList" role="listbox" hidden></ul>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-pill" id="geoBtn" title="Use my current location" aria-label="Use my current location">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>
+          <span>Locate</span>
+        </button>
+        <div class="unit-toggle" role="group" aria-label="Temperature unit">
+          <button class="unit-btn active" data-unit="C" aria-pressed="true">°C</button>
+          <button class="unit-btn" data-unit="F" aria-pressed="false">°F</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Favorites & Quick Cities Bar -->
+    <div class="saved-strip" id="savedStrip">
+      <div class="strip-group" id="favoritesBar" hidden>
+        <span class="strip-label">★ Saved</span>
+        <div class="chip-row" id="favoritesChips"></div>
+      </div>
+      <div class="strip-group" id="recentBar" hidden>
+        <span class="strip-label">Recent</span>
+        <div class="chip-row" id="recentChips"></div>
+      </div>
+    </div>
+
+    <!-- Demo Banner (only when user explicitly chooses offline preview) -->
+    <div class="offline-banner" id="demoBanner" hidden>
+      <span>⚠️ Showing <strong>Offline Sample Preview Data</strong> (not live). Connect to the internet and search a city for real-time Open-Meteo forecasts.</span>
+      <button id="dismissDemoBtn">Clear</button>
+    </div>
+
+    <!-- ================= EMPTY / WELCOME STATE ================= -->
+    <section class="state-panel" id="emptyState">
+      <div class="welcome-icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <circle cx="38" cy="24" r="12" fill="#fbbf24"/>
+          <path d="M18 46h28a10 10 0 0 0 1.4-19.9A14 14 0 0 0 20.5 22 9 9 0 0 0 18 46Z" fill="#e2e8f0"/>
+        </svg>
+      </div>
+      <h1>Explore Live Forecasts Worldwide</h1>
+      <p>Search any city or use your current location to view real-time conditions, 24-hour temperature trends, and 7-day forecasts powered by the free <strong>Open-Meteo</strong> API (no API key required).</p>
+
+      <div class="quick-cities">
+        <span class="quick-label">Try a city:</span>
+        <button class="city-chip" data-quick-city="Chennai" data-lat="13.0827" data-lon="80.2707" data-country="India">Chennai</button>
+        <button class="city-chip" data-quick-city="London" data-lat="51.5072" data-lon="-0.1276" data-country="United Kingdom">London</button>
+        <button class="city-chip" data-quick-city="Tokyo" data-lat="35.6762" data-lon="139.6503" data-country="Japan">Tokyo</button>
+        <button class="city-chip" data-quick-city="New York" data-lat="40.7128" data-lon="-74.0060" data-country="United States">New York</button>
+        <button class="city-chip" data-quick-city="Reykjavik" data-lat="64.1466" data-lon="-21.9426" data-country="Iceland">Reykjavik</button>
+        <button class="city-chip" data-quick-city="Sydney" data-lat="-33.8688" data-lon="151.2093" data-country="Australia">Sydney</button>
+      </div>
+
+      <button class="btn-ghost-sm" id="welcomeDemoBtn">Or preview with sample forecast data →</button>
+    </section>
+
+    <!-- ================= LOADING STATE ================= -->
+    <section class="loading-grid" id="loadingState" aria-busy="true" aria-label="Loading weather data" hidden>
+      <div class="glass skel hero-skel"></div>
+      <div class="skel-metrics">
+        <div class="glass skel metric-skel"></div>
+        <div class="glass skel metric-skel"></div>
+        <div class="glass skel metric-skel"></div>
+        <div class="glass skel metric-skel"></div>
+      </div>
+      <div class="glass skel wide-skel"></div>
+    </section>
+
+    <!-- ================= ERROR STATE ================= -->
+    <section class="state-panel error-panel" id="errorState" role="alert" hidden>
+      <div class="error-badge" aria-hidden="true">!</div>
+      <h2 id="errorTitle">Unable to load weather</h2>
+      <p id="errorMessage">Please check the city name or your internet connection and try again.</p>
+      <div class="error-actions">
+        <button class="btn-primary" id="retryBtn">Retry</button>
+        <button class="btn-secondary" id="offlinePreviewBtn">Preview Sample Data</button>
+      </div>
+    </section>
+
+    <!-- ================= MAIN DASHBOARD ================= -->
+    <main class="dashboard" id="dashboard" hidden>
+      <!-- Top Grid: Current Hero + Highlights -->
+      <div class="top-grid">
+        <section class="glass current-card" aria-label="Current weather">
+          <div class="current-head">
+            <div>
+              <div class="loc-row">
+                <h1 id="cityName">—</h1>
+                <button class="fav-toggle" id="favToggleBtn" aria-label="Pin city to favorites" title="Pin to favorites">☆</button>
+              </div>
+              <p class="loc-meta" id="locationMeta">—</p>
+            </div>
+            <div class="updated-meta">
+              <span id="localTime">—</span>
+              <button class="refresh-btn" id="refreshBtn" title="Refresh forecast" aria-label="Refresh forecast">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="current-main">
+            <div class="current-icon" id="currentIcon" aria-hidden="true"></div>
+            <div class="temp-block">
+              <div class="temp-big" id="currentTemp">--°</div>
+              <div class="condition-text" id="currentCondition">—</div>
+            </div>
+          </div>
+
+          <div class="current-foot">
+            <span id="feelsLike">Feels like --°</span>
+            <span class="dot-sep">•</span>
+            <span id="highLow">H: --° · L: --°</span>
+            <span class="dot-sep">•</span>
+            <span id="precipNow">Rain: --%</span>
+          </div>
+        </section>
+
+        <!-- Key Metrics Grid -->
+        <section class="metrics-grid" aria-label="Weather metrics" id="metricsGrid"></section>
+      </div>
+
+      <!-- Hourly Forecast + Chart -->
+      <section class="glass section-card" aria-label="Hourly forecast">
+        <div class="section-head">
+          <div>
+            <h2>Next 24 Hours</h2>
+            <p class="muted">Hourly temperature trend and precipitation chance</p>
+          </div>
+          <span class="source-tag" id="sourceTag">Live · Open-Meteo</span>
+        </div>
+
+        <div class="hourly-chart-wrap" id="hourlyChartWrap"></div>
+        <div class="hourly-strip" id="hourlyStrip"></div>
+      </section>
+
+      <!-- 7-Day Weekly Forecast -->
+      <section class="glass section-card" aria-label="7-day forecast">
+        <div class="section-head">
+          <div>
+            <h2>7-Day Forecast</h2>
+            <p class="muted">Tap any day to expand sunrise, sunset, wind, and UV details</p>
+          </div>
+        </div>
+        <div class="weekly-list" id="weeklyList"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Weather data provided by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (free, no API key required). SpireX Foundation Internship · Task 17.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

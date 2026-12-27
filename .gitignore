@@ -1,0 +1,26 @@
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE directories
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs and temporary files
+*.log
+tmp/
+temp/
+
+# Dependencies (none required for these vanilla HTML/CSS/JS projects)
+node_modules/
+dist/
+
+# Environment / secrets (safety guard)
+.env
+.env.*
+*.pem
+*.key
+secrets.*

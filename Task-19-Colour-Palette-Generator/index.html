@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChromaForge — Colour Palette Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Hidden SVG filters for accurate colorblindness simulation -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="cvd-protanopia"><feColorMatrix type="matrix" values="0.567 0.433 0 0 0  0.558 0.442 0 0 0  0 0.242 0.758 0 0  0 0 0 1 0"/></filter>
+      <filter id="cvd-deuteranopia"><feColorMatrix type="matrix" values="0.625 0.375 0 0 0  0.7 0.3 0 0 0  0 0.3 0.7 0 0  0 0 0 1 0"/></filter>
+      <filter id="cvd-tritanopia"><feColorMatrix type="matrix" values="0.95 0.05 0 0 0  0 0.433 0.567 0 0  0 0.475 0.525 0 0  0 0 0 1 0"/></filter>
+      <filter id="cvd-grayscale"><feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/></filter>
+    </defs>
+  </svg>
+
+  <div class="app">
+    <!-- Top Studio Chrome -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div>
+          <strong>ChromaForge</strong>
+          <small>Colour Palette Studio · Task 19</small>
+        </div>
+      </div>
+
+      <div class="toolbar-center">
+        <select id="harmonySelect" aria-label="Color harmony mode" title="Color harmony rule">
+          <option value="random">Mode: Random</option>
+          <option value="analogous">Mode: Analogous</option>
+          <option value="monochromatic">Mode: Monochromatic</option>
+          <option value="complementary">Mode: Complementary</option>
+          <option value="triadic">Mode: Triadic</option>
+          <option value="split">Mode: Split-Complementary</option>
+          <option value="pastel">Mode: Pastel</option>
+          <option value="vibrant">Mode: Vibrant</option>
+        </select>
+
+        <select id="cvdSelect" aria-label="Color vision simulation" title="Simulate colorblindness">
+          <option value="none">Vision: Normal</option>
+          <option value="protanopia">Vision: Protanopia</option>
+          <option value="deuteranopia">Vision: Deuteranopia</option>
+          <option value="tritanopia">Vision: Tritanopia</option>
+          <option value="grayscale">Vision: Grayscale</option>
+        </select>
+
+        <div class="history-btns">
+          <button class="icon-btn" id="undoBtn" title="Undo (Ctrl+Z)" aria-label="Undo palette change" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+          </button>
+          <button class="icon-btn" id="redoBtn" title="Redo (Ctrl+Y)" aria-label="Redo palette change" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 14 20 9 15 4"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>
+          </button>
+          <button class="icon-btn" id="addSwatchBtn" title="Add color swatch (max 7)" aria-label="Add color swatch">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="toolbar-right">
+        <button class="btn btn-primary" id="generateBtn" title="Press Spacebar to generate">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
+          <span>Generate</span>
+        </button>
+        <button class="btn btn-secondary" id="previewBtn">Preview UI</button>
+        <button class="btn btn-secondary" id="exportBtn">Export</button>
+        <button class="btn btn-secondary" id="saveOpenBtn">Save</button>
+        <button class="btn btn-secondary" id="libraryBtn">Library <span class="badge-count" id="savedCount">0</span></button>
+      </div>
+    </header>
+
+    <!-- Sub Hint Strip -->
+    <div class="subbar">
+      <span>Press <kbd>Space</kbd> to regenerate unlocked colours · Click HEX or RGB to copy</span>
+      <span id="swatchCountHint">5 swatches · 0 locked</span>
+    </div>
+
+    <!-- Main Full-Height Palette Canvas -->
+    <main class="palette-canvas" id="paletteCanvas" aria-label="Generated colour palette"></main>
+  </div>
+
+  <!-- ================= SHADES MODAL ================= -->
+  <div class="modal-backdrop" id="shadesModal" role="dialog" aria-modal="true" aria-labelledby="shadesTitle" hidden>
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <div>
+          <h2 id="shadesTitle">Shades &amp; Tints</h2>
+          <p class="modal-sub" id="shadesSub">Click any step to apply or copy</p>
+        </div>
+        <button class="icon-btn" data-close="shadesModal" aria-label="Close">×</button>
+      </div>
+      <div class="shades-list" id="shadesList"></div>
+    </div>
+  </div>
+
+  <!-- ================= UI PREVIEW MODAL ================= -->
+  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewTitle" hidden>
+    <div class="modal modal-xl">
+      <div class="modal-header">
+        <div>
+          <h2 id="previewTitle">Live UI Preview</h2>
+          <p class="modal-sub">See how your current palette behaves across real interface components</p>
+        </div>
+        <button class="icon-btn" data-close="previewModal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="previewBody"></div>
+    </div>
+  </div>
+
+  <!-- ================= EXPORT MODAL ================= -->
+  <div class="modal-backdrop" id="exportModal" role="dialog" aria-modal="true" aria-labelledby="exportTitle" hidden>
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div>
+          <h2 id="exportTitle">Export Palette</h2>
+          <p class="modal-sub">Copy code snippets or download PNG / SVG swatch cards</p>
+        </div>
+        <button class="icon-btn" data-close="exportModal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="export-tabs" role="tablist">
+          <button class="tab-btn active" data-fmt="css">CSS Vars</button>
+          <button class="tab-btn" data-fmt="scss">SCSS</button>
+          <button class="tab-btn" data-fmt="tailwind">Tailwind</button>
+          <button class="tab-btn" data-fmt="json">JSON</button>
+          <button class="tab-btn" data-fmt="svg">SVG</button>
+        </div>
+        <pre class="code-box" id="exportCode"></pre>
+        <div class="export-actions">
+          <button class="btn btn-secondary" id="copyExportBtn">Copy Code</button>
+          <button class="btn btn-secondary" id="downloadSvgBtn">Download SVG</button>
+          <button class="btn btn-primary" id="downloadPngBtn">Download PNG</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SAVE PALETTE MODAL ================= -->
+  <div class="modal-backdrop" id="saveModal" role="dialog" aria-modal="true" aria-labelledby="saveTitle" hidden>
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 id="saveTitle">Save Palette</h2>
+        <button class="icon-btn" data-close="saveModal" aria-label="Close">×</button>
+      </div>
+      <form id="saveForm">
+        <div class="modal-body">
+          <div class="mini-strip" id="savePreviewStrip"></div>
+          <label class="field-label" for="paletteNameInput">Palette Name</label>
+          <input type="text" id="paletteNameInput" class="text-input" placeholder="e.g., Sunset Coastal Brand" required maxlength="40">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="saveModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save to Library</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= SAVED LIBRARY DRAWER ================= -->
+  <div class="modal-backdrop drawer-backdrop" id="libraryModal" role="dialog" aria-modal="true" aria-labelledby="libraryTitle" hidden>
+    <div class="drawer">
+      <div class="modal-header">
+        <div>
+          <h2 id="libraryTitle">Saved Palettes</h2>
+          <p class="modal-sub">Stored locally in your browser</p>
+        </div>
+        <button class="icon-btn" data-close="libraryModal" aria-label="Close">×</button>
+      </div>
+      <div class="drawer-search">
+        <input type="search" id="librarySearch" class="text-input" placeholder="Search saved palettes…">
+      </div>
+      <div class="drawer-body" id="libraryList"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

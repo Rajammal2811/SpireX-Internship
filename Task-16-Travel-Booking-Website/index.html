@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solara Voyages — Curated Travel Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header / Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" data-nav="discover">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15.3 15.3 0 0 1 4 9 15.3 15.3 0 0 1-4 9 15.3 15.3 0 0 1-4-9 15.3 15.3 0 0 1 4-9z"/></svg>
+        </span>
+        <span class="brand-text">
+          <strong>Solara</strong>
+          <small>Voyages</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <button class="nav-link active" data-tab="discover">Discover</button>
+        <button class="nav-link" data-tab="packages">Packages</button>
+        <button class="nav-link" data-tab="saved">Saved <span class="count-pill" id="savedCount">0</span></button>
+        <button class="nav-link" data-tab="reservations">My Reservations <span class="count-pill accent" id="resCount">0</span></button>
+      </nav>
+
+      <div class="nav-right">
+        <span class="demo-chip" title="Demo booking frontend — no real payments are charged">Demo Mode</span>
+        <button class="hamburger" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================= DISCOVER VIEW ================= -->
+    <section class="page-view active" id="view-discover">
+      <!-- Hero -->
+      <div class="hero">
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0b3c49"/>
+                <stop offset="55%" stop-color="#146372"/>
+                <stop offset="100%" stop-color="#e39d7b"/>
+              </linearGradient>
+              <radialGradient id="sunGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fff4d6" stop-opacity="0.95"/>
+                <stop offset="60%" stop-color="#f6c18f" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#e39d7b" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="1440" height="520" fill="url(#skyGrad)"/>
+            <circle cx="1080" cy="185" r="140" fill="url(#sunGrad)"/>
+            <circle cx="1080" cy="185" r="54" fill="#fff0cc" opacity="0.9"/>
+            <path d="M0 360 Q220 260 460 340 T980 310 T1440 330 L1440 520 L0 520 Z" fill="#0d4856" opacity="0.55"/>
+            <path d="M0 400 Q310 300 620 385 T1220 360 T1440 390 L1440 520 L0 520 Z" fill="#093642" opacity="0.78"/>
+            <path d="M0 440 Q260 415 520 445 T1040 435 T1440 448 L1440 520 L0 520 Z" fill="#fcfaf6"/>
+          </svg>
+        </div>
+
+        <div class="container hero-content">
+          <span class="eyebrow">SpireX Task 16 · Handcrafted Journeys</span>
+          <h1>Discover Places That Stay With You</h1>
+          <p class="hero-sub">Thoughtfully designed escapes across coastal cliffs, alpine valleys, and timeless cultural capitals — complete with instant demo booking and reservation management.</p>
+
+          <!-- Search Card -->
+          <form class="search-bar" id="heroSearchForm" aria-label="Search destinations">
+            <label class="search-field">
+              <span class="field-label">Destination</span>
+              <input type="search" id="searchQuery" placeholder="Kyoto, Santorini, Bali…">
+            </label>
+            <label class="search-field">
+              <span class="field-label">Check-in</span>
+              <input type="date" id="searchDate">
+            </label>
+            <label class="search-field small">
+              <span class="field-label">Travelers</span>
+              <select id="searchGuests">
+                <option value="1">1 Guest</option>
+                <option value="2" selected>2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="6">6 Guests</option>
+              </select>
+            </label>
+            <button type="submit" class="btn btn-coral search-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <span>Search Trips</span>
+            </button>
+          </form>
+
+          <div class="hero-stats">
+            <div><strong>9+</strong><span>Curated Destinations</span></div>
+            <div><strong>4</strong><span>Bundle Packages</span></div>
+            <div><strong>4.9★</strong><span>Average Rating</span></div>
+            <div><strong>0$</strong><span>Real Charges (Demo)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Discovery Grid -->
+      <div class="container section">
+        <div class="section-head">
+          <div>
+            <h2>Explore Destinations</h2>
+            <p class="muted" id="destCountLabel">Showing 9 curated destinations</p>
+          </div>
+
+          <div class="filter-controls">
+            <div class="price-filter">
+              <label for="priceRange">Max price: <strong id="priceRangeVal">$3,500</strong></label>
+              <input type="range" id="priceRange" min="800" max="3500" step="100" value="3500">
+            </div>
+            <select id="sortDestinations" aria-label="Sort destinations">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating-desc">Highest Rated</option>
+              <option value="duration-asc">Shortest Duration</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="category-pills" id="categoryPills" role="tablist" aria-label="Destination categories">
+          <button class="pill active" data-cat="All">All</button>
+          <button class="pill" data-cat="Beach">Beach</button>
+          <button class="pill" data-cat="Mountain">Mountain</button>
+          <button class="pill" data-cat="Heritage">Heritage</button>
+          <button class="pill" data-cat="Adventure">Adventure</button>
+          <button class="pill" data-cat="Wellness">Wellness</button>
+        </div>
+
+        <div class="cards-grid" id="destinationsGrid"></div>
+
+        <div class="empty-state" id="discoverEmpty" hidden>
+          <div class="empty-icon">🧭</div>
+          <h3>No destinations match your filters</h3>
+          <p>Try raising your maximum budget or switching back to all categories.</p>
+          <button class="btn btn-teal" id="resetDiscoverFilters">Reset Filters</button>
+        </div>
+      </div>
+
+      <!-- Why Solara strip -->
+      <div class="trust-strip">
+        <div class="container trust-grid">
+          <div class="trust-item">
+            <span class="trust-icon">🗓️</span>
+            <div>
+              <h3>Flexible Cancellation</h3>
+              <p>Cancel confirmed demo bookings anytime with instant status updates.</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon">🗺️</span>
+            <div>
+              <h3>Day-by-Day Itineraries</h3>
+              <p>Every destination includes transparent daily plans and clear inclusions.</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon">🔒</span>
+            <div>
+              <h3>Safe Demo Checkout</h3>
+              <p>Zero real payment processing — practice booking safely in your browser.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PACKAGES VIEW ================= -->
+    <section class="page-view" id="view-packages">
+      <div class="container section">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow dark">Exclusive Bundles</span>
+            <h2>Curated Travel Packages</h2>
+            <p class="muted">Save up to 22% with bundled stays, guided experiences, and airport transfers.</p>
+          </div>
+        </div>
+        <div class="packages-grid" id="packagesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= SAVED VIEW ================= -->
+    <section class="page-view" id="view-saved">
+      <div class="container section">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow dark">Your Shortlist</span>
+            <h2>Saved Destinations</h2>
+            <p class="muted">Compare favorites and reserve when you're ready.</p>
+          </div>
+        </div>
+        <div class="cards-grid" id="savedGrid"></div>
+        <div class="empty-state" id="savedEmpty" hidden>
+          <div class="empty-icon">♡</div>
+          <h3>Your wishlist is empty</h3>
+          <p>Tap the heart icon on any destination card to save it here for later.</p>
+          <button class="btn btn-teal" data-goto-tab="discover">Browse Destinations</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RESERVATIONS VIEW ================= -->
+    <section class="page-view" id="view-reservations">
+      <div class="container section">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow dark">Booking Manager</span>
+            <h2>My Reservations</h2>
+            <p class="muted">Inspect booking references, view full itineraries, or manage cancellations.</p>
+          </div>
+          <div class="res-filters" role="group" aria-label="Filter reservations by status">
+            <button class="pill active" data-res-filter="All">All</button>
+            <button class="pill" data-res-filter="Confirmed">Confirmed</button>
+            <button class="pill" data-res-filter="Cancelled">Cancelled</button>
+          </div>
+        </div>
+
+        <div class="reservations-list" id="reservationsList"></div>
+
+        <div class="empty-state" id="reservationsEmpty" hidden>
+          <div class="empty-icon">🧳</div>
+          <h3>No reservations found</h3>
+          <p>Book your first curated escape using our safe demo checkout flow.</p>
+          <button class="btn btn-coral" data-goto-tab="discover">Explore Trips</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Solara Voyages</strong>
+        <p>SpireX Foundation Internship · Task 16 (Travel Booking Website). Demo application with no real payment processing.</p>
+      </div>
+      <div class="footer-note">All reservations persist locally in <code>localStorage</code>.</div>
+    </div>
+  </footer>
+
+  <!-- ================= TRIP DETAILS MODAL ================= -->
+  <div class="modal-backdrop" id="tripModal" role="dialog" aria-modal="true" aria-labelledby="tripModalTitle" hidden>
+    <div class="modal modal-xl">
+      <button class="modal-close-float" data-close="tripModal" aria-label="Close trip details">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="trip-modal-content" id="tripModalContent"></div>
+    </div>
+  </div>
+
+  <!-- ================= DEMO CHECKOUT MODAL ================= -->
+  <div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" hidden>
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div>
+          <h2 id="checkoutTitle">Complete Your Reservation</h2>
+          <p class="modal-sub">DEMO CHECKOUT — No real payment is processed or stored</p>
+        </div>
+        <button class="icon-close" data-close="checkoutModal" aria-label="Close checkout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="checkoutBody"></div>
+    </div>
+  </div>
+
+  <!-- ================= BOOKING DETAILS MODAL ================= -->
+  <div class="modal-backdrop" id="bookingDetailModal" role="dialog" aria-modal="true" aria-labelledby="bookingDetailTitle" hidden>
+    <div class="modal modal-md">
+      <div class="modal-header">
+        <div>
+          <h2 id="bookingDetailTitle">Booking Details</h2>
+          <p class="modal-sub" id="bookingDetailRef"></p>
+        </div>
+        <button class="icon-close" data-close="bookingDetailModal" aria-label="Close booking details">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="bookingDetailBody"></div>
+      <div class="modal-footer" id="bookingDetailFooter"></div>
+    </div>
+  </div>
+
+  <!-- ================= CANCEL CONFIRM MODAL ================= -->
+  <div class="modal-backdrop" id="cancelModal" role="alertdialog" aria-modal="true" aria-labelledby="cancelTitle" hidden>
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 id="cancelTitle">Cancel Reservation?</h2>
+        <button class="icon-close" data-close="cancelModal" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="cancelMessage" class="muted" style="margin-top:0"></p>
+        <div class="form-group">
+          <label for="cancelReason">Reason for cancellation</label>
+          <select id="cancelReason">
+            <option value="Change of travel dates">Change of travel dates</option>
+            <option value="Found another itinerary">Found another itinerary</option>
+            <option value="Personal reasons">Personal reasons</option>
+            <option value="Budget adjustment">Budget adjustment</option>
+            <option value="Testing demo cancellation">Testing demo cancellation</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" data-close="cancelModal">Keep Booking</button>
+        <button class="btn btn-danger" id="confirmCancelBtn">Confirm Cancellation</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

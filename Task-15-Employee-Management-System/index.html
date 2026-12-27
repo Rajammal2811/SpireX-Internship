@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WorkPulse HR — Employee Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">WorkPulse</span>
+          <span class="brand-sub">HR Suite · Task 15</span>
+        </div>
+        <button class="icon-btn sidebar-close" id="sidebarCloseBtn" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="dashboard" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="employees">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Employees</span>
+          <span class="nav-badge" id="navEmpCount">0</span>
+        </button>
+        <button class="nav-item" data-view="departments">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          <span>Departments</span>
+          <span class="nav-badge" id="navDeptCount">0</span>
+        </button>
+        <button class="nav-item" data-view="activity">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span>Activity Log</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="storage-card">
+          <div class="storage-dot"></div>
+          <div>
+            <strong>LocalStorage Active</strong>
+            <p>All changes persist automatically in your browser.</p>
+          </div>
+        </div>
+        <button class="btn-sidebar-reset" id="resetDataBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Reset Demo Data</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn menu-toggle" id="menuToggleBtn" aria-label="Open navigation menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Dashboard</h1>
+            <p class="page-subtitle" id="pageSubtitle">Workforce overview, headcount metrics, and recent updates</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <label class="global-search" aria-label="Quick search employees">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="globalSearchInput" placeholder="Search name, role, ID…">
+          </label>
+          <button class="btn btn-secondary btn-export" id="exportCsvBtn" title="Export employee directory to CSV">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Export CSV</span>
+          </button>
+          <button class="btn btn-primary" id="addEmployeeBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Add Employee</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- ================= DASHBOARD VIEW ================= -->
+        <section class="view active" id="view-dashboard" aria-label="Dashboard overview">
+          <div class="kpi-grid" id="kpiGrid"></div>
+
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Headcount by Department</h2>
+                  <p class="card-desc">Active and total employee distribution</p>
+                </div>
+                <button class="btn-link" data-goto="departments">Manage →</button>
+              </div>
+              <div class="dept-bars" id="deptChart"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Employment Status</h2>
+                  <p class="card-desc">Current workforce availability breakdown</p>
+                </div>
+              </div>
+              <div class="donut-layout" id="statusChart"></div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Recently Added Employees</h2>
+                  <p class="card-desc">Latest team members onboarded</p>
+                </div>
+                <button class="btn-link" data-goto="employees">View all →</button>
+              </div>
+              <div class="recent-list" id="recentEmployeesList"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Recent Activity</h2>
+                  <p class="card-desc">Audit trail of workspace updates</p>
+                </div>
+                <button class="btn-link" data-goto="activity">Full log →</button>
+              </div>
+              <div class="activity-list compact" id="dashboardActivityList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= EMPLOYEES VIEW ================= -->
+        <section class="view" id="view-employees" aria-label="Employee directory">
+          <div class="card toolbar-card">
+            <div class="filters-row">
+              <label class="filter-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="empSearchInput" placeholder="Search by name, ID, email, role, or skill…">
+              </label>
+
+              <select id="filterDept" aria-label="Filter by department">
+                <option value="all">All Departments</option>
+              </select>
+
+              <select id="filterStatus" aria-label="Filter by status">
+                <option value="all">All Statuses</option>
+                <option value="Active">Active</option>
+                <option value="On Leave">On Leave</option>
+                <option value="Probation">Probation</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+
+              <select id="filterType" aria-label="Filter by employment type">
+                <option value="all">All Types</option>
+                <option value="Full-Time">Full-Time</option>
+                <option value="Part-Time">Part-Time</option>
+                <option value="Contract">Contract</option>
+                <option value="Intern">Intern</option>
+              </select>
+
+              <select id="sortEmployees" aria-label="Sort employees">
+                <option value="name-asc">Name (A–Z)</option>
+                <option value="name-desc">Name (Z–A)</option>
+                <option value="salary-desc">Salary (High–Low)</option>
+                <option value="salary-asc">Salary (Low–High)</option>
+                <option value="hire-desc">Newest Hires</option>
+                <option value="hire-asc">Longest Tenure</option>
+              </select>
+            </div>
+
+            <div class="toolbar-meta">
+              <div class="results-summary">
+                <span id="resultsCount">Showing 0 employees</span>
+                <button class="btn-clear-filters" id="clearFiltersBtn" hidden>Clear filters</button>
+              </div>
+              <div class="view-toggle" role="group" aria-label="Directory layout">
+                <button class="toggle-btn active" id="viewTableBtn" title="Table view" aria-pressed="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                </button>
+                <button class="toggle-btn" id="viewGridBtn" title="Card grid view" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card table-card" id="employeeTableWrapper">
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Employee</th>
+                    <th>ID</th>
+                    <th>Department</th>
+                    <th>Role</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <th class="text-right">Annual Salary</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="employeeTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="cards-grid" id="employeeGridWrapper" hidden></div>
+
+          <div class="empty-state card" id="employeesEmptyState" hidden>
+            <div class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+            <h3>No matching employees found</h3>
+            <p>Try adjusting your search query or clearing your active filters.</p>
+            <div class="empty-actions">
+              <button class="btn btn-secondary" id="emptyClearFiltersBtn">Reset Filters</button>
+              <button class="btn btn-primary" id="emptyAddEmpBtn">Add Employee</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= DEPARTMENTS VIEW ================= -->
+        <section class="view" id="view-departments" aria-label="Department management">
+          <div class="section-bar">
+            <div>
+              <h2>Organization Departments</h2>
+              <p class="card-desc">Track team leads, annual salary budgets, and headcount utilization</p>
+            </div>
+            <button class="btn btn-primary" id="addDeptBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Add Department</span>
+            </button>
+          </div>
+          <div class="dept-grid" id="departmentsGrid"></div>
+        </section>
+
+        <!-- ================= ACTIVITY LOG VIEW ================= -->
+        <section class="view" id="view-activity" aria-label="Activity log">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Activity Audit Log</h2>
+                <p class="card-desc">Chronological history of employee and department operations</p>
+              </div>
+              <button class="btn btn-secondary" id="clearActivityBtn">Clear Log</button>
+            </div>
+            <div class="activity-list" id="fullActivityList"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ================= EMPLOYEE FORM MODAL ================= -->
+  <div class="modal-backdrop" id="employeeModal" role="dialog" aria-modal="true" aria-labelledby="employeeModalTitle" hidden>
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div>
+          <h2 id="employeeModalTitle">Add New Employee</h2>
+          <p class="modal-subtitle">Complete all required fields marked with *</p>
+        </div>
+        <button class="icon-btn" data-close-modal="employeeModal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="employeeForm" novalidate>
+        <input type="hidden" id="empEditId">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="empFullName">Full Name *</label>
+              <input type="text" id="empFullName" name="fullName" placeholder="e.g., Priya Nair" required>
+              <span class="field-error" data-error="fullName"></span>
+            </div>
+            <div class="form-group">
+              <label for="empCode">Employee ID *</label>
+              <input type="text" id="empCode" name="empCode" placeholder="e.g., EMP-1011" required>
+              <span class="field-error" data-error="empCode"></span>
+            </div>
+            <div class="form-group">
+              <label for="empEmail">Work Email *</label>
+              <input type="email" id="empEmail" name="email" placeholder="priya.nair@workpulse.io" required>
+              <span class="field-error" data-error="email"></span>
+            </div>
+            <div class="form-group">
+              <label for="empPhone">Phone Number *</label>
+              <input type="tel" id="empPhone" name="phone" placeholder="+91 98765 43210" required>
+              <span class="field-error" data-error="phone"></span>
+            </div>
+            <div class="form-group">
+              <label for="empDepartment">Department *</label>
+              <select id="empDepartment" name="department" required></select>
+              <span class="field-error" data-error="department"></span>
+            </div>
+            <div class="form-group">
+              <label for="empRole">Job Title / Role *</label>
+              <input type="text" id="empRole" name="role" placeholder="e.g., Senior Frontend Engineer" required>
+              <span class="field-error" data-error="role"></span>
+            </div>
+            <div class="form-group">
+              <label for="empType">Employment Type *</label>
+              <select id="empType" name="type" required>
+                <option value="Full-Time">Full-Time</option>
+                <option value="Part-Time">Part-Time</option>
+                <option value="Contract">Contract</option>
+                <option value="Intern">Intern</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="empStatus">Status *</label>
+              <select id="empStatus" name="status" required>
+                <option value="Active">Active</option>
+                <option value="Probation">Probation</option>
+                <option value="On Leave">On Leave</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="empSalary">Annual Salary (USD) *</label>
+              <input type="number" id="empSalary" name="salary" min="1000" step="500" placeholder="75000" required>
+              <span class="field-error" data-error="salary"></span>
+            </div>
+            <div class="form-group">
+              <label for="empHireDate">Hire Date *</label>
+              <input type="date" id="empHireDate" name="hireDate" required>
+              <span class="field-error" data-error="hireDate"></span>
+            </div>
+            <div class="form-group">
+              <label for="empLocation">Work Location</label>
+              <input type="text" id="empLocation" name="location" placeholder="e.g., Bengaluru / Remote">
+            </div>
+            <div class="form-group">
+              <label for="empManager">Reporting Manager</label>
+              <input type="text" id="empManager" name="manager" placeholder="e.g., Arjun Mehta">
+            </div>
+            <div class="form-group span-2">
+              <label for="empSkills">Skills (comma-separated)</label>
+              <input type="text" id="empSkills" name="skills" placeholder="e.g., JavaScript, UI Design, Agile, SQL">
+            </div>
+            <div class="form-group span-2">
+              <label for="empNotes">Profile Summary / Notes</label>
+              <textarea id="empNotes" name="notes" rows="3" placeholder="Brief summary of responsibilities, strengths, or onboarding notes…"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="employeeModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveEmployeeBtn">Save Employee</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= EMPLOYEE PROFILE DRAWER ================= -->
+  <div class="modal-backdrop drawer-backdrop" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileName" hidden>
+    <div class="drawer">
+      <div class="drawer-header">
+        <span>Employee Profile</span>
+        <button class="icon-btn" data-close-modal="profileModal" aria-label="Close profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="profileBody"></div>
+      <div class="drawer-footer" id="profileFooter"></div>
+    </div>
+  </div>
+
+  <!-- ================= DEPARTMENT MODAL ================= -->
+  <div class="modal-backdrop" id="deptModal" role="dialog" aria-modal="true" aria-labelledby="deptModalTitle" hidden>
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <div>
+          <h2 id="deptModalTitle">Add Department</h2>
+          <p class="modal-subtitle">Configure department details and annual budget</p>
+        </div>
+        <button class="icon-btn" data-close-modal="deptModal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="deptForm" novalidate>
+        <input type="hidden" id="deptEditId">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="deptName">Department Name *</label>
+            <input type="text" id="deptName" placeholder="e.g., Data Science" required>
+            <span class="field-error" data-error="deptName"></span>
+          </div>
+          <div class="form-group">
+            <label for="deptLead">Department Lead *</label>
+            <input type="text" id="deptLead" placeholder="e.g., Kavya Rao" required>
+            <span class="field-error" data-error="deptLead"></span>
+          </div>
+          <div class="form-group">
+            <label for="deptBudget">Annual Payroll Budget (USD) *</label>
+            <input type="number" id="deptBudget" min="10000" step="5000" placeholder="400000" required>
+            <span class="field-error" data-error="deptBudget"></span>
+          </div>
+          <div class="form-group">
+            <label>Accent Color</label>
+            <div class="color-swatches" id="deptColorSwatches">
+              <button type="button" class="swatch-pick active" data-color="#4f46e5" style="--sw:#4f46e5" aria-label="Indigo"></button>
+              <button type="button" class="swatch-pick" data-color="#0ea5e9" style="--sw:#0ea5e9" aria-label="Sky"></button>
+              <button type="button" class="swatch-pick" data-color="#10b981" style="--sw:#10b981" aria-label="Emerald"></button>
+              <button type="button" class="swatch-pick" data-color="#f59e0b" style="--sw:#f59e0b" aria-label="Amber"></button>
+              <button type="button" class="swatch-pick" data-color="#ec4899" style="--sw:#ec4899" aria-label="Pink"></button>
+              <button type="button" class="swatch-pick" data-color="#8b5cf6" style="--sw:#8b5cf6" aria-label="Violet"></button>
+              <button type="button" class="swatch-pick" data-color="#ef4444" style="--sw:#ef4444" aria-label="Rose"></button>
+              <button type="button" class="swatch-pick" data-color="#14b8a6" style="--sw:#14b8a6" aria-label="Teal"></button>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="deptModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveDeptBtn">Save Department</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= CONFIRMATION DIALOG ================= -->
+  <div class="modal-backdrop" id="confirmModal" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage" hidden>
+    <div class="modal modal-sm">
+      <div class="modal-body confirm-body">
+        <div class="confirm-icon" id="confirmIcon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <h2 id="confirmTitle">Confirm Action</h2>
+        <p id="confirmMessage">Are you sure you want to proceed?</p>
+      </div>
+      <div class="modal-footer confirm-footer">
+        <button type="button" class="btn btn-secondary" id="confirmCancelBtn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmOkBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

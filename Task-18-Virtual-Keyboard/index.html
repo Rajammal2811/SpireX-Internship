@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KeyCraft Studio — Interactive Virtual Keyboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="obsidian">
+  <div class="studio">
+    <!-- Top Studio Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-key" aria-hidden="true">K</div>
+        <div>
+          <strong>KeyCraft Studio</strong>
+          <small>Virtual Keyboard · Task 18</small>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="theme-picker" role="group" aria-label="Keyboard theme">
+          <button class="theme-btn active" data-set-theme="obsidian" title="Obsidian Dark">Obsidian</button>
+          <button class="theme-btn" data-set-theme="ceramic" title="Ceramic Light">Ceramic</button>
+          <button class="theme-btn" data-set-theme="retro" title="Retro Mechanical">Retro</button>
+        </div>
+
+        <button class="pill-btn" id="soundToggleBtn" aria-pressed="true" title="Toggle mechanical key click sound">
+          <span id="soundIcon">🔊</span>
+          <span>Click Audio</span>
+        </button>
+
+        <button class="pill-btn" id="symbolsToggleBtn" aria-pressed="false" title="Show extended special characters">
+          <span>Ω</span>
+          <span>Symbols</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Text Output Workspace -->
+    <section class="editor-card" aria-label="Text input area">
+      <div class="editor-toolbar">
+        <div class="leds">
+          <span class="led-item" id="ledCaps"><span class="led-dot"></span>CAPS</span>
+          <span class="led-item" id="ledShift"><span class="led-dot"></span>SHIFT</span>
+          <span class="led-item" id="ledShiftLock"><span class="led-dot"></span>LOCK</span>
+          <span class="last-key" id="lastKeyDisplay">Last key: —</span>
+        </div>
+
+        <div class="editor-actions">
+          <button class="mini-btn" id="upperBtn" title="Convert text to UPPERCASE">AA</button>
+          <button class="mini-btn" id="lowerBtn" title="Convert text to lowercase">aa</button>
+          <button class="mini-btn" id="copyBtn" title="Copy text to clipboard">Copy</button>
+          <button class="mini-btn" id="downloadBtn" title="Download as .txt file">Export .txt</button>
+          <button class="mini-btn danger" id="clearBtn" title="Clear text">Clear</button>
+        </div>
+      </div>
+
+      <textarea
+        id="outputArea"
+        rows="5"
+        placeholder="Click the virtual keys below (or type on your physical keyboard) to compose text…"
+        spellcheck="true"
+        aria-label="Virtual keyboard text input"
+      ></textarea>
+
+      <div class="editor-stats">
+        <span><strong id="statChars">0</strong> characters</span>
+        <span><strong id="statWords">0</strong> words</span>
+        <span><strong id="statLines">1</strong> line</span>
+        <span>Cursor <strong id="statCursor">Ln 1, Col 1</strong></span>
+        <span class="saved-hint">Auto-saved locally</span>
+      </div>
+    </section>
+
+    <!-- Extended Special Characters Tray -->
+    <section class="symbols-tray" id="symbolsTray" aria-label="Extended special characters" hidden>
+      <div class="symbols-head">
+        <span>Extended Symbols &amp; Special Characters</span>
+        <small>Click any symbol to insert at cursor</small>
+      </div>
+      <div class="symbols-grid" id="symbolsGrid"></div>
+    </section>
+
+    <!-- Tactile Keyboard Deck -->
+    <section class="keyboard-shell" aria-label="On-screen virtual keyboard">
+      <div class="keyboard-deck" id="keyboardDeck"></div>
+    </section>
+
+    <footer class="footer">
+      <p>Supports mouse/touch clicks, hardware keyboard sync, one-shot &amp; double-click Shift lock, Caps Lock, Tab, Enter, Backspace, and cursor arrow navigation. SpireX Foundation Internship · Task 18.</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
